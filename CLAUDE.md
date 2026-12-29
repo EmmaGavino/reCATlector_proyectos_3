@@ -8,6 +8,38 @@ reCATlector is a Blueprint-only Unreal Engine project (no `Source/`, no C++ modu
 
 The engine version is whatever `EngineAssociation` in `reCATlector.uproject` says. Assets saved in a newer engine version cannot be opened in an older one.
 
+## Consultar antes de actuar
+
+- Lo más importante se consulta antes de hacerlo: explicar qué se va a cambiar y por qué, y esperar el visto bueno. Por ejemplo: cambiar cómo se juega o se controla la bola, tocar lógica o assets que ya funcionan o que ha hecho otro compañero, borrar, mover o renombrar, cambiar la configuración del proyecto, el guardado o los niveles.
+- Si hay alguna duda sobre lo que se pide, preguntar antes de empezar, no a mitad ni suponer.
+- Leer, medir y los cambios pequeños que se han pedido de forma clara no necesitan consulta.
+
+## Normas de código
+
+Todo el código tiene que estar bien estructurado, con buenas prácticas y sintaxis de programación, legible de arriba abajo y comentado, con comentarios lógicos y no redundantes. Los comentarios se escriben en inglés. Las variables tienen que seguir una misma nomenclatura en todo el proyecto.
+
+Los comentarios en español que ya existen (por ejemplo, en las funciones Katamari de `AC_ScrapCollector`) no hace falta traducirlos.
+
+En Blueprints:
+- Una función por responsabilidad, con sus pasos en filas de arriba abajo y sin cables cruzados. Repetir un `Get` junto a donde se usa es mejor que un cable largo.
+- Cada paso va en una caja de comentario numerada, en inglés, que explica qué se consigue o por qué, no lo que ya dice el nodo.
+- Las variables que se ajustan a mano van en una categoría propia, con un valor por defecto que funcione.
+
+Nomenclatura de variables: prefijo de tipo + `_` + nombre en inglés en PascalCase.
+
+| Prefijo | Tipo | Ejemplo |
+|---|---|---|
+| `B_` | Boolean | `B_Collected` |
+| `I_` | Integer | `I_ScrapValue` |
+| `F_` | Float | `F_MaxBump` |
+| `V2_` / `V3_` | Vector2D / Vector | `V2_MovementDir`, `V3_Up` |
+| `R_` | Rotator | `R_Frame` |
+| `E_` | Enum | `E_Size` |
+| `M_` | Material | `M_ShipBroken` |
+| `BP_` | Referencia o array de un Blueprint | `BP_CollectedScrap` |
+
+Quedan variables antiguas sin prefijo (`Owner`, `Stats`, `test`, `StartLoc`). Las nuevas siguen la tabla; las antiguas no se renombran salvo que se pida, porque otros Blueprints las usan.
+
 ## Working with assets
 
 All gameplay logic lives in binary `.uasset`/`.umap` files, so text tools cannot read or edit it. Use the `unreal-mcp` server (`.mcp.json`, `http://127.0.0.1:8000/mcp`), which only responds while the editor is open with this project.
